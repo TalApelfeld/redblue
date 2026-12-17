@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d18" />
+  <meta name="description" content="RedBlue Lab — a hands-on cybersecurity lab for offensive security, defensive operations, and security engineering." />
+  <title>RedBlue Lab | Learn. Attack. Detect. Defend.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080d18;
+      --panel: rgba(17, 26, 44, .78);
+      --panel-2: #111b2d;
+      --line: rgba(154, 177, 211, .15);
+      --muted: #91a0b8;
+      --text: #edf3ff;
+      --red: #ff5364;
+      --blue: #53a6ff;
+      --green: #6de0b1;
+      --mono: "DM Mono", monospace;
+      --sans: "Manrope", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: var(--sans);
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(255,83,100,.13), transparent 31rem),
+        radial-gradient(ellipse at 88% 16%, rgba(83,166,255,.15), transparent 34rem),
+        linear-gradient(180deg, #080d18 0%, #0a1120 52%, #080d18 100%);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      background-image: linear-gradient(rgba(155,180,220,.035) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(155,180,220,.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    .mono { font-family: var(--mono); letter-spacing: .04em; }
+    .nav {
+      height: 82px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark {
+      width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(255,83,100,.2), rgba(83,166,255,.2));
+      border: 1px solid rgba(180,200,235,.22); position: relative;
+    }
+    .brand-mark::before { content: ""; width: 14px; height: 14px; border: 2px solid white; transform: rotate(45deg); }
+    .brand-name { font-size: 17px; }
+    .brand-name span { color: var(--muted); font-weight: 500; }
+    .nav-links { display: flex; gap: 30px; color: #aab7cc; font-size: 13px; font-weight: 600; }
+    .nav-links a:hover { color: white; }
+    .nav-cta {
+      border: 1px solid rgba(109,224,177,.35); color: var(--green); padding: 10px 15px;
+      border-radius: 8px; font: 11px var(--mono); letter-spacing: .06em;
+      background: rgba(109,224,177,.06);
+    }
+    .hero { padding: 100px 0 82px; display: grid; grid-template-columns: 1.08fr .92fr; gap: 54px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--green); font: 11px var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+    .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 14px var(--green); }
+    h1 { font-size: clamp(44px, 6vw, 76px); line-height: 1.04; letter-spacing: -.065em; margin: 22px 0; font-weight: 800; }
+    h1 .red { color: var(--red); }
+    h1 .blue { color: var(--blue); }
+    .hero-copy { max-width: 590px; color: #a8b5ca; font-size: 16px; line-height: 1.85; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 32px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 19px; border-radius: 9px; font-size: 13px; font-weight: 800; transition: .2s ease; }
+    .btn-primary { color: #07101c; background: #eaf2ff; box-shadow: 0 8px 30px rgba(130,170,230,.15); }
+    .btn-primary:hover { transform: translateY(-2px); background: white; }
+    .btn-secondary { border: 1px solid var(--line); color: #c3cee0; background: rgba(255,255,255,.025); }
+    .btn-secondary:hover { border-color: rgba(83,166,255,.5); color: white; }
+    .hero-note { color: #71819b; font: 10px var(--mono); margin-top: 23px; }
+    .terminal {
+      border: 1px solid rgba(153,180,220,.22); border-radius: 14px; overflow: hidden;
+      background: linear-gradient(145deg, rgba(19,30,50,.96), rgba(10,17,30,.96));
+      box-shadow: 0 25px 90px rgba(0,0,0,.35), 0 0 60px rgba(83,166,255,.07);
+      transform: perspective(1000px) rotateY(-3deg) rotateX(2deg);
+    }
+    .terminal-top { height: 44px; display: flex; align-items: center; padding: 0 16px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.025); }
+    .dots { display: flex; gap: 6px; }
+    .dots i { width: 7px; height: 7px; border-radius: 50%; background: #45536a; }
+    .dots i:first-child { background: #ff6571; } .dots i:nth-child(2) { background: #e8bd5d; } .dots i:nth-child(3) { background: #61d5a3; }
+    .terminal-title { margin: auto; color: #73839d; font: 10px var(--mono); transform: translateX(-18px); }
+    .terminal-body { padding: 25px 24px 28px; font: 11px/2.1 var(--mono); color: #a7b6cc; }
+    .prompt { color: var(--green); }
+    .cmd { color: #e9f0fc; }
+    .out { color: #778ba8; }
+    .ok { color: var(--green); }
+    .alert { color: var(--red); }
+    .info { color: var(--blue); }
+    .terminal-sep { border-top: 1px solid var(--line); margin: 17px 0; }
+    .scan-row { display: flex; justify-content: space-between; gap: 10px; }
+    .bar { height: 4px; border-radius: 4px; background: #26354c; margin: 8px 0 14px; overflow: hidden; }
+    .bar span { display: block; height: 100%; width: 78%; background: linear-gradient(90deg, var(--blue), var(--green)); border-radius: inherit; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .stat { padding: 22px 24px; border-right: 1px solid var(--line); }
+    .stat:last-child { border-right: 0; }
+    .stat strong { display: block; font-size: 23px; letter-spacing: -.04em; }
+    .stat span { display: block; color: #8291a9; font: 10px var(--mono); margin-top: 5px; text-transform: uppercase; }
+    section { padding: 88px 0; }
+    .section-kicker { color: var(--green); font: 10px var(--mono); letter-spacing: .15em; text-transform: uppercase; }
+    h2 { font-size: clamp(30px, 4vw, 43px); letter-spacing: -.055em; margin: 13px 0 12px; }
+    .section-intro { color: var(--muted); line-height: 1.8; max-width: 610px; font-size: 14px; }
+    .tracks { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 38px; }
+    .track {
+      position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 13px;
+      padding: 29px; background: var(--panel); min-height: 250px;
+    }
+    .track::after { content: ""; position: absolute; width: 190px; height: 190px; border-radius: 50%; filter: blur(65px); opacity: .13; right: -70px; bottom: -100px; }
+    .track.red::after { background: var(--red); } .track.blue::after { background: var(--blue); }
+    .track-head { display: flex; justify-content: space-between; align-items: center; }
+    .track-icon { width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; font-size: 18px; }
+    .red .track-icon { color: var(--red); background: rgba(255,83,100,.1); }
+    .blue .track-icon { color: var(--blue); background: rgba(83,166,255,.1); }
+    .track-tag { color: #75849b; font: 10px var(--mono); }
+    .track h3 { margin: 24px 0 9px; font-size: 21px; letter-spacing: -.04em; }
+    .track p { color: #9aa9bf; line-height: 1.75; font-size: 13px; max-width: 440px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 19px; }
+    .chip { padding: 6px 9px; border: 1px solid var(--line); border-radius: 5px; color: #9eacc1; font: 9px var(--mono); }
+    .architecture { border: 1px solid var(--line); background: rgba(13,22,37,.72); border-radius: 14px; padding: 30px; margin-top: 36px; }
+    .arch-flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; align-items: center; }
+    .arch-node { text-align: center; padding: 18px 9px; border: 1px solid var(--line); border-radius: 9px; background: rgba(255,255,255,.025); min-height: 90px; display: flex; flex-direction: column; justify-content: center; gap: 7px; }
+    .arch-node b { font-size: 12px; } .arch-node small { color: #8292aa; font: 9px var(--mono); }
+    .arch-node.edge { border-color: rgba(109,224,177,.3); } .arch-node.cloud { border-color: rgba(83,166,255,.3); }
+    .arch-arrow { color: #5f718d; text-align: center; font-size: 18px; }
+    .arch-caption { color: #75849b; font: 10px var(--mono); text-align: center; margin-top: 20px; }
+    .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 35px; }
+    .principle { padding: 22px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.02); }
+    .principle .num { color: var(--green); font: 10px var(--mono); }
+    .principle h3 { font-size: 15px; margin: 13px 0 7px; }
+    .principle p { color: #8e9db3; font-size: 12px; line-height: 1.7; margin: 0; }
+    .cta { text-align: center; border: 1px solid rgba(83,166,255,.2); border-radius: 16px; padding: 55px 25px; background: radial-gradient(ellipse at 50% 0%, rgba(83,166,255,.1), transparent 65%), rgba(15,25,42,.72); }
+    .cta p { color: var(--muted); font-size: 14px; line-height: 1.8; max-width: 550px; margin: 0 auto 25px; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0 34px; color: #73829a; font: 10px var(--mono); }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .footer-brand { color: #c3cee0; }
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr; padding-top: 75px; gap: 42px; }
+      .terminal { max-width: 620px; transform: none; }
+      .arch-flow { grid-template-columns: 1fr; }
+      .arch-arrow { transform: rotate(90deg); }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 32px, 1160px); }
+      .nav { height: 70px; } .nav-links { display: none; } .nav-cta { padding: 9px 11px; }
+      .hero { padding: 64px 0 55px; }
+      .hero-copy { font-size: 14px; }
+      .terminal-body { padding: 18px 15px; font-size: 9px; }
+      .stats { grid-template-columns: 1fr; }
+      .stat { border-right: 0; border-bottom: 1px solid var(--line); padding: 15px 18px; }
+      .stat:last-child { border-bottom: 0; }
+      section { padding: 65px 0; }
+      .tracks, .principles { grid-template-columns: 1fr; }
+      .track { padding: 23px; }
+      .architecture { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="#" aria-label="RedBlue Lab home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">redblue<span>-lab</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#mission">Mission</a>
+      <a href="#tracks">Red &amp; Blue</a>
+      <a href="#environment">Environment</a>
+    </nav>
+    <a class="nav-cta" href="#environment">LAB STATUS: BUILDING</a>
+  </header>
+
+  <main>
+    <section class="wrap hero" id="mission">
+      <div>
+        <div class="eyebrow"><span class="pulse"></span> Independent cybersecurity lab</div>
+        <h1>Think like an<br><span class="red">attacker.</span><br>Defend like a<br><span class="blue">pro.</span></h1>
+        <p class="hero-copy">
+          RedBlue Lab is a hands-on cybersecurity environment built to explore how modern
+          systems are attacked, monitored, and protected — from the public-facing edge
+          down to the endpoint.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#tracks">Explore the lab <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-secondary" href="#environment">View architecture</a>
+        </div>
+        <div class="hero-note">LEARN BY BUILDING · TEST ONLY WHAT YOU OWN OR ARE AUTHORIZED TO TEST</div>
+      </div>
+
+      <div class="terminal" aria-label="Illustrative terminal showing lab activity">
+        <div class="terminal-top">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="terminal-title">redblue-lab / operations-console</div>
+        </div>
+        <div class="terminal-body">
+          <div><span class="prompt">analyst@redblue-lab</span>:<span class="info">~</span>$ <span class="cmd">./lab-status --overview</span></div>
+          <div class="out">Initializing environment checks...</div>
+          <div><span class="ok">[OK]</span> Edge DNS &amp; TLS configuration</div>
+          <div><span class="ok">[OK]</span> Reverse proxy endpoint reachable</div>
+          <div><span class="info">[INFO]</span> Endpoint telemetry pipeline: planned</div>
+          <div><span class="info">[INFO]</span> SIEM data sources: onboarding</div>
+          <div class="terminal-sep"></div>
+          <div class="scan-row"><span>ENVIRONMENT READINESS</span><span class="ok">IN PROGRESS</span></div>
+          <div class="bar"><span></span></div>
+          <div class="scan-row"><span>ATTACK SURFACE</span><span class="out">MAPPED / ITERATING</span></div>
+          <div class="scan-row"><span>DETECTION COVERAGE</span><span class="out">UNDER DEVELOPMENT</span></div>
+          <div class="terminal-sep"></div>
+          <div><span class="prompt">analyst@redblue-lab</span>:<span class="info">~</span>$ <span class="cmd">echo "learn. attack. detect. defend."</span></div>
+          <div class="ok">learn. attack. detect. defend.<span class="out"> _</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap stats" aria-label="Lab focus areas">
+      <div class="stat"><strong>01</strong><span>Build real infrastructure</span></div>
+      <div class="stat"><strong>02</strong><span>Simulate realistic threats</span></div>
+      <div class="stat"><strong>03</strong><span>Investigate and improve</span></div>
+    </div>
+
+    <section class="wrap" id="tracks">
+      <div class="section-kicker">01 / Two sides of the operation</div>
+      <h2>One environment. Two perspectives.</h2>
+      <p class="section-intro">Security makes more sense when you understand both sides. Practice the techniques, then follow the evidence they leave behind.</p>
+      <div class="tracks">
+        <article class="track red">
+          <div class="track-head"><div class="track-icon">⌁</div><span class="track-tag">OFFENSIVE SECURITY</span></div>
+          <h3><span style="color:var(--red)">Red Team</span> / Adversary simulation</h3>
+          <p>Explore the attack surface, understand common weaknesses, and safely simulate attacker behavior inside controlled lab assets.</p>
+          <div class="chips"><span class="chip">Reconnaissance</span><span class="chip">Web security</span><span class="chip">Enumeration</span><span class="chip">Attack simulation</span></div>
+        </article>
+        <article class="track blue">
+          <div class="track-head"><div class="track-icon">⌖</div><span class="track-tag">DEFENSIVE SECURITY</span></div>
+          <h3><span style="color:var(--blue)">Blue Team</span> / Detection &amp; response</h3>
+          <p>Collect telemetry, investigate suspicious activity, connect events across systems, and turn findings into actionable detections.</p>
+          <div class="chips"><span class="chip">SIEM / Splunk</span><span class="chip">Endpoint telemetry</span><span class="chip">Threat hunting</span><span class="chip">Incident response</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="environment">
+      <div class="section-kicker">02 / Lab architecture</div>
+      <h2>Follow the signal. Trace the path.</h2>
+      <p class="section-intro">The lab is designed around the layers of a real organization — starting at the internet edge and moving inward toward applications, infrastructure, and endpoints.</p>
+      <div class="architecture">
+        <div class="arch-flow">
+          <div class="arch-node"><b>Internet</b><small>Users / traffic</small></div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-node edge"><b>Cloudflare</b><small>DNS · Proxy · WAF</small></div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-node cloud"><b>Cloud infrastructure</b><small>Linux · NGINX · Docker</small></div>
+        </div>
+        <div class="arch-caption">↓ APPLICATION LOGS · NETWORK EVENTS · ENDPOINT TELEMETRY ↓</div>
+        <div class="arch-flow" style="grid-template-columns:1fr 1fr; margin-top:18px;">
+          <div class="arch-node"><b>Red Team workstation</b><small>Controlled attack simulations</small></div>
+          <div class="arch-node"><b>Blue Team workstation</b><small>SIEM · EDR · Investigation</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="section-kicker">03 / How we learn</div>
+      <h2>Build. Break. Understand. Improve.</h2>
+      <p class="section-intro">Every exercise should produce more than a result. It should build a repeatable method for understanding systems and making them more secure.</p>
+      <div class="principles">
+        <article class="principle"><div class="num">01 — BUILD</div><h3>Know the system</h3><p>Deploy services, configure controls, and understand how normal traffic flows through the environment.</p></article>
+        <article class="principle"><div class="num">02 — INVESTIGATE</div><h3>Follow the evidence</h3><p>Generate controlled activity, inspect logs, correlate events, and validate what actually happened.</p></article>
+        <article class="principle"><div class="num">03 — IMPROVE</div><h3>Close the gap</h3><p>Document findings, tune detections, strengthen configurations, and test the result again.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="cta">
+        <div class="section-kicker">THE LAB IS EVOLVING</div>
+        <h2>Curiosity is the starting point.</h2>
+        <p>A practical learning space for understanding cybersecurity through experimentation, observation, and engineering.</p>
+        <a class="btn btn-primary" href="#mission">Back to the top ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span class="footer-brand">REDBLUE-LAB.COM</span>
+      <span>Independent learning environment · Authorized testing only</span>
+      <span>© <span id="year"></span> RedBlue Lab</span>
+    </div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
